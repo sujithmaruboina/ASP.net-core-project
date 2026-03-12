@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Student Dashboard";
+    var student = ViewBag.Student as StudentManagement.DTOs.StudentResponseDto;
+    dynamic attendance = ViewBag.Attendance;
+    dynamic fees = ViewBag.Fees;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Attendance</div>
+            <div class="fw-bold fs-4" style="color:var(--primary);">@attendance?.Percentage%</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Days Present</div>
+            <div class="fw-bold fs-4 text-success">@attendance?.Present</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Pending Fees</div>
+            <div class="fw-bold fs-4 text-danger">₹@fees?.PendingAmount?.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Department</div>
+            <div class="fw-bold fs-4">@student?.Department</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <span class="fw-semibold">My Profile</span>
+                <a asp-action="Profile" class="btn btn-sm btn-outline-primary">View Full</a>
+            </div>
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    @if (!string.IsNullOrEmpty(student?.PhotoPath))
+                    {
+                        <img src="@student.PhotoPath"
+                             style="width:60px;height:60px;border-radius:50%;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <div style="width:60px;height:60px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#16a34a;font-size:1.2rem;">
+                            @(student?.FirstName[0])@(student?.LastName[0])
+                        </div>
+                    }
+                    <div>
+                        <div class="fw-semibold">@student?.FullName</div>
+                        <div class="text-muted small">@student?.RollNumber</div>
+                        <div class="text-muted small">@student?.Email</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <span class="fw-semibold">Quick Links</span>
+            </div>
+            <div class="card-body p-3">
+                <div class="d-grid gap-2">
+                    <a asp-action="Attendance" class="btn btn-outline-primary">
+                        View My Attendance
+                    </a>
+                    <a asp-action="Fees" class="btn btn-outline-danger">
+                        View My Fees
+                    </a>
+                    <a asp-action="Profile" class="btn btn-outline-secondary">
+                        View My Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

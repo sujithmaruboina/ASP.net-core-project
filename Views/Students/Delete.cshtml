@@ -1,0 +1,30 @@
+﻿@model StudentManagement.DTOs.StudentResponseDto
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header">
+                <span class="fw-semibold text-danger">Confirm Delete</span>
+            </div>
+            <div class="card-body p-4">
+                <p class="mb-1">You are about to delete the following student:</p>
+                <div class="bg-light rounded p-3 my-3">
+                    <div class="fw-semibold">@Model.FullName</div>
+                    <div class="text-muted small">@Model.Email</div>
+                    <div class="text-muted small">@Model.Department</div>
+                </div>
+                <p class="text-danger small mb-0">This action cannot be undone.</p>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

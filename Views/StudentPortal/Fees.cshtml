@@ -1,0 +1,89 @@
+﻿@model List<StudentManagement.DTOs.FeeResponseDto>
+@{
+    ViewData["Title"] = "My Fees";
+    dynamic summary = ViewBag.Fees;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Total Fees</div>
+            <div class="fw-bold fs-4">₹@summary?.TotalFees?.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Paid</div>
+            <div class="fw-bold fs-4 text-success">₹@summary?.PaidAmount?.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Pending</div>
+            <div class="fw-bold fs-4 text-danger">₹@summary?.PendingAmount?.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Pending Records</div>
+            <div class="fw-bold fs-4">@summary?.PendingRecords</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="fw-semibold">My Fee Records</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="px-3 py-3">#</th>
+                    <th class="py-3">Fee Type</th>
+                    <th class="py-3">Total</th>
+                    <th class="py-3">Paid</th>
+                    <th class="py-3">Pending</th>
+                    <th class="py-3">Due Date</th>
+                    <th class="py-3">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">
+                            No fee records found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    int i = 1;
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <td class="px-3">@i</td>
+                            <td>@f.FeeType</td>
+                            <td>₹@f.TotalAmount.ToString("N0")</td>
+                            <td class="text-success">₹@f.PaidAmount.ToString("N0")</td>
+                            <td class="text-danger">₹@f.PendingAmount.ToString("N0")</td>
+                            <td>@f.DueDate.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                @if (f.IsPaid)
+                                {
+                                    <span class="badge badge-active px-2 py-1">Paid</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-inactive px-2 py-1">Pending</span>
+                                }
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

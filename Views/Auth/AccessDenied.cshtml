@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Access Denied</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <style>
+        body {
+            background: #f9fafb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI',sans-serif;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #16a34a;
+            border-color: #16a34a;
+            border-radius: 6px;
+            padding: 0.65rem;
+            font-weight: 500;
+        }
+
+            .btn-primary:hover {
+                background: #15803d;
+                border-color: #15803d;
+            }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div style="width:64px;height:64px;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+            <svg width="32" height="32" fill="none" stroke="#dc2626" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="15" y1="9" x2="9" y2="15" />
+                <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+        </div>
+        <h4 class="fw-bold text-danger mb-2">Access Denied</h4>
+        <p class="text-muted mb-4">
+            You do not have permission to access this page.
+            Only <strong>Admins</strong> can perform this action.
+        </p>
+        <a asp-controller="Home" asp-action="Index"
+           class="btn btn-primary w-100 mb-2">
+            Go to Dashboard
+        </a>
+        <a asp-controller="Auth" asp-action="Login"
+           class="btn btn-outline-secondary w-100">
+            Login as Different User
+        </a>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

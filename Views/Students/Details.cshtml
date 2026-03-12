@@ -1,0 +1,111 @@
+﻿@model StudentManagement.DTOs.StudentResponseDto
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <span class="fw-semibold">@Model.FullName</span>
+                @if (Model.IsActive)
+                {
+                    <span class="badge badge-active px-2 py-1">Active</span>
+                }
+                else
+                {
+                    <span class="badge badge-inactive px-2 py-1">Inactive</span>
+                }
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-12 mb-3">
+                        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                        {
+                            <img src="@Model.PhotoPath" alt="@Model.FullName"
+                                 style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:2px solid #e5e7eb;" />
+                        }
+                        else
+                        {
+                            <div style="width:100px;height:100px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#16a34a;font-size:1.5rem;">
+                                @(Model.FirstName[0])@(Model.LastName[0])
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Full Name</div>
+                        <div class="fw-medium">@Model.FullName</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Email</div>
+                        <div class="fw-medium">@Model.Email</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Phone Number</div>
+                        <div class="fw-medium">@Model.PhoneNumber</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Date of Birth</div>
+                        <div class="fw-medium">@Model.DateOfBirth.ToString("MMMM dd, yyyy")</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Department</div>
+                        <div class="fw-medium">@Model.Department</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Roll Number</div>
+                        <div class="fw-medium">@Model.RollNumber</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Enrollment Year</div>
+                        <div class="fw-medium">@Model.EnrollmentYear</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Username</div>
+                        <div class="fw-medium">@Model.Username</div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Address))
+                    {
+                        <div class="col-md-6">
+                            <div class="text-muted small mb-1">Address</div>
+                            <div class="fw-medium">@Model.Address, @Model.City, @Model.State</div>
+                        </div>
+                    }
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">Enrolled On</div>
+                        <div class="fw-medium">@Model.CreatedAt.ToString("MMM dd, yyyy")</div>
+                    </div>
+                    @if (Model.UpdatedAt.HasValue)
+                    {
+                        <div class="col-md-6">
+                            <div class="text-muted small mb-1">Last Updated</div>
+                            <div class="fw-medium">@Model.UpdatedAt.Value.ToString("MMM dd, yyyy")</div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Delete</a>
+
+                    <div class="card-footer bg-white d-flex gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                            <a asp-controller="Attendance" asp-action="Student"
+                               asp-route-id="@Model.Id" class="btn btn-outline-primary">Attendance</a>
+                            <a asp-controller="Fee" asp-action="Student"
+                               asp-route-id="@Model.Id" class="btn btn-outline-warning">Fees</a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id"
+                               class="btn btn-outline-danger">Delete</a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+﻿@model List<StudentManagement.DTOs.AttendanceResponseDto>
+@{
+    ViewData["Title"] = "My Attendance";
+    var student = ViewBag.Student as StudentManagement.DTOs.StudentResponseDto;
+    dynamic summary = ViewBag.Summary;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Total Days</div>
+            <div class="fw-bold fs-4">@summary?.Total</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Present</div>
+            <div class="fw-bold fs-4 text-success">@summary?.Present</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Absent</div>
+            <div class="fw-bold fs-4 text-danger">@summary?.Absent</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Percentage</div>
+            <div class="fw-bold fs-4" style="color:var(--primary);">@summary?.Percentage%</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="fw-semibold">My Attendance Record</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="px-3 py-3">#</th>
+                    <th class="py-3">Date</th>
+                    <th class="py-3">Status</th>
+                    <th class="py-3">Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">
+                            No attendance records found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    int i = 1;
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td class="px-3">@i</td>
+                            <td>@a.Date.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                @if (a.Status == "Present")
+                                {
+                                    <span class="badge badge-active px-2 py-1">Present</span>
+                                }
+                                else if (a.Status == "Absent")
+                                {
+                                    <span class="badge badge-inactive px-2 py-1">Absent</span>
+                                }
+                                else
+                                {
+                                    <span class="badge px-2 py-1" style="background:#fef9c3;color:#854d0e;">Late</span>
+                                }
+                            </td>
+                            <td class="text-muted">@a.Remarks</td>
+                        </tr>
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

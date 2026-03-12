@@ -1,0 +1,117 @@
+﻿@model StudentManagement.DTOs.RegisterDto
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Student Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <style>
+        body {
+            background: #f9fafb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            border-color: #d1d5db;
+            border-radius: 6px;
+            padding: 0.6rem 0.85rem;
+        }
+
+            .form-control:focus {
+                border-color: #16a34a;
+                box-shadow: 0 0 0 0.2rem rgba(22,163,74,0.15);
+            }
+
+        .btn-primary {
+            background: #16a34a;
+            border-color: #16a34a;
+            border-radius: 6px;
+            padding: 0.65rem;
+            font-weight: 500;
+        }
+
+            .btn-primary:hover {
+                background: #15803d;
+                border-color: #15803d;
+            }
+
+        .divider {
+            border-top: 1px solid #e5e7eb;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <h4 class="fw-bold" style="color:#111827;">Create Account</h4>
+            <p class="text-muted small">Student Management System</p>
+        </div>
+
+        <form asp-controller="Auth" asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label">Username</label>
+                <input asp-for="Username" class="form-control" placeholder="Choose a username" autofocus />
+                <span asp-validation-for="Username" class="text-danger small"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" placeholder="Min 6 characters" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Role" class="form-label">Role</label>
+                <select asp-for="Role" class="form-control">
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Create Account</button>
+        </form>
+
+        <div class="divider"></div>
+        <p class="text-center text-muted small mb-0">
+            Already have an account?
+            <a asp-controller="Auth" asp-action="Login"
+               style="color:#16a34a;" class="text-decoration-none fw-medium">Sign In</a>
+        </p>
+    </div>
+</body>
+</html>

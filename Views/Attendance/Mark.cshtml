@@ -1,0 +1,108 @@
+﻿@model StudentManagement.DTOs.BulkAttendanceDto
+@{
+    ViewData["Title"] = "Mark Attendance";
+    var departments = ViewBag.Departments as string[];
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span class="fw-semibold">Mark Attendance</span>
+            <form method="get" class="d-flex gap-2">
+                <select name="department" class="form-select form-select-sm" style="width:130px;">
+                    @foreach (var dept in departments ?? Array.Empty<string>())
+                    {
+                        @if (Model.Department == dept)
+                        {
+                            <option value="@dept" selected>@dept</option>
+                        }
+                        else
+                        {
+                            <option value="@dept">@dept</option>
+                        }
+                    }
+                </select>
+                <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")"
+                       class="form-control form-control-sm" style="width:160px;" />
+                <button type="submit" class="btn btn-sm btn-primary">Load</button>
+            </form>
+        </div>
+    </div>
+
+    <form asp-action="Mark" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Department" value="@Model.Department" />
+        <input type="hidden" name="Date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th class="px-3 py-3">#</th>
+                        <th class="py-3">Roll No</th>
+                        <th class="py-3">Name</th>
+                        <th class="py-3">Present</th>
+                        <th class="py-3">Absent</th>
+                        <th class="py-3">Late</th>
+                        <th class="py-3">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Students.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">
+                                No students found in @Model.Department department.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        for (int i = 0; i < Model.Students.Count; i++)
+                        {
+                            <tr>
+                                <td class="px-3">@(i + 1)</td>
+                                <td>@Model.Students[i].RollNumber</td>
+                                <td>@Model.Students[i].StudentName</td>
+                                <input type="hidden" name="Students[@i].StudentId"
+                                       value="@Model.Students[i].StudentId" />
+                                <input type="hidden" name="Students[@i].StudentName"
+                                       value="@Model.Students[i].StudentName" />
+                                <input type="hidden" name="Students[@i].RollNumber"
+                                       value="@Model.Students[i].RollNumber" />
+                                <td>
+                                    <input type="radio" name="Students[@i].Status"
+                                           value="Present" class="form-check-input"
+                                           @(Model.Students[i].Status == "Present" ? "checked" : "") />
+                                </td>
+                                <td>
+                                    <input type="radio" name="Students[@i].Status"
+                                           value="Absent" class="form-check-input"
+                                           @(Model.Students[i].Status == "Absent" ? "checked" : "") />
+                                </td>
+                                <td>
+                                    <input type="radio" name="Students[@i].Status"
+                                           value="Late" class="form-check-input"
+                                           @(Model.Students[i].Status == "Late" ? "checked" : "") />
+                                </td>
+                                <td>
+                                    <input type="text" name="Students[@i].Remarks"
+                                           value="@Model.Students[i].Remarks"
+                                           class="form-control form-control-sm"
+                                           placeholder="Optional" style="width:120px;" />
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model.Students.Any() && User.IsInRole("Admin"))
+        {
+            <div class="card-footer bg-white p-3">
+                <button type="submit" class="btn btn-primary px-4">Save Attendance</button>
+            </div>
+        }
+    </form>
+</div>

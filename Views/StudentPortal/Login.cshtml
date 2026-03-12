@@ -1,0 +1,90 @@
+﻿@model StudentManagement.DTOs.StudentLoginDto
+@{
+    ViewData["Title"] = "Student Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <style>
+        body {
+            background: #f9fafb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI',sans-serif;
+        }
+
+        .login-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-control:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 0.2rem rgba(22,163,74,0.15);
+        }
+
+        .btn-primary {
+            background: #16a34a;
+            border-color: #16a34a;
+            border-radius: 6px;
+            padding: 0.65rem;
+            font-weight: 500;
+        }
+
+            .btn-primary:hover {
+                background: #15803d;
+                border-color: #15803d;
+            }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <h4 class="fw-bold" style="color:#111827;">Student Portal</h4>
+            <p class="text-muted small">Sign in with your student credentials</p>
+        </div>
+
+        <form asp-controller="StudentPortal" asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label fw-medium">Username</label>
+                <input asp-for="Username" class="form-control" placeholder="Enter your username" autofocus />
+                <span asp-validation-for="Username" class="text-danger small"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label fw-medium">Password</label>
+                <input asp-for="Password" class="form-control" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </form>
+
+        <div style="border-top:1px solid #e5e7eb; margin:1.5rem 0;"></div>
+
+        <p class="text-center text-muted small mb-0">
+            Forgot password?
+            <a asp-controller="StudentPortal" asp-action="ForgotPassword"
+               style="color:#16a34a;" class="text-decoration-none fw-medium">Reset via Mobile</a>
+        </p>
+        <p class="text-center text-muted small mt-2 mb-0">
+            Admin/Staff?
+            <a asp-controller="Auth" asp-action="Login"
+               style="color:#16a34a;" class="text-decoration-none fw-medium">Login here</a>
+        </p>
+    </div>
+</body>
+</html>

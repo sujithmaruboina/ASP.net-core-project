@@ -1,0 +1,70 @@
+﻿@model StudentManagement.DTOs.FeeCreateDto
+@{
+    ViewData["Title"] = "Add Fee";
+    var student = ViewBag.Student as StudentManagement.DTOs.StudentResponseDto;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <span class="fw-semibold">Add Fee — @student?.FullName</span>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Add" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="StudentId" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label asp-for="FeeType" class="form-label">Fee Type</label>
+                            <select asp-for="FeeType" class="form-select">
+                                <option value="">-- Select Fee Type --</option>
+                                <option>Tuition Fee</option>
+                                <option>Exam Fee</option>
+                                <option>Hostel Fee</option>
+                                <option>Library Fee</option>
+                                <option>Lab Fee</option>
+                                <option>Transport Fee</option>
+                                <option>Other</option>
+                            </select>
+                            <span asp-validation-for="FeeType" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TotalAmount" class="form-label">Total Amount (₹)</label>
+                            <input asp-for="TotalAmount" type="number" class="form-control"
+                                   step="0.01" placeholder="0.00" />
+                            <span asp-validation-for="TotalAmount" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="PaidAmount" class="form-label">Paid Amount (₹)</label>
+                            <input asp-for="PaidAmount" type="number" class="form-control"
+                                   step="0.01" placeholder="0.00" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DueDate" class="form-label">Due Date</label>
+                            <input asp-for="DueDate" type="date" class="form-control" />
+                            <span asp-validation-for="DueDate" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-12">
+                            <label asp-for="Remarks" class="form-label">Remarks</label>
+                            <input asp-for="Remarks" class="form-control"
+                                   placeholder="Optional notes" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary px-4">Add Fee</button>
+                        <a asp-action="Student" asp-route-id="@student?.Id"
+                           class="btn btn-outline-secondary px-4">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

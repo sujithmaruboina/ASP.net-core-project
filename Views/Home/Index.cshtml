@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var recentStudents = ViewBag.RecentStudents as IEnumerable<StudentManagement.DTOs.StudentResponseDto>
+        ?? Enumerable.Empty<StudentManagement.DTOs.StudentResponseDto>();
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Total Students</div>
+            <div class="fw-bold fs-4 text-dark">@ViewBag.TotalStudents</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Active Students</div>
+            <div class="fw-bold fs-4 text-dark">@ViewBag.ActiveStudents</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small mb-1">Current Year</div>
+            <div class="fw-bold fs-4 text-dark">@DateTime.Now.Year</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <span class="fw-semibold">Recent Students</span>
+        <a asp-controller="Students" asp-action="Index" class="btn btn-sm btn-primary">
+            View All
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="px-3 py-3">Name</th>
+                    <th class="py-3">Department</th>  @* ✅ Fixed *@
+                    <th class="py-3">Email</th>
+                    <th class="py-3">Year</th>
+                    <th class="py-3">Status</th>
+                    <th class="py-3">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!recentStudents.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            No students yet.
+                            <a asp-controller="Students" asp-action="Create">Add one</a>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var s in recentStudents)
+                    {
+                        <tr>
+                            <td class="px-3 py-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    @if (!string.IsNullOrEmpty(s.PhotoPath))
+                                    {
+                                        <img src="@s.PhotoPath" alt="@s.FullName"
+                                             style="width:34px;height:34px;border-radius:50%;object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="avatar">
+                                            @(s.FirstName[0])@(s.LastName[0])
+                                        </div>
+                                    }
+                                    <span>@s.FullName</span>
+                                </div>
+                            </td>
+                            <td>@s.Department</td>  @* ✅ Fixed *@
+                            <td class="text-muted">@s.Email</td>
+                            <td>@s.EnrollmentYear</td>
+                            <td>
+                                @if (s.IsActive)
+                                {
+                                    <span class="badge badge-active px-2 py-1">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-inactive px-2 py-1">Inactive</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-controller="Students" asp-action="Details"
+                                   asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
